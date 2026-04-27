@@ -85,3 +85,9 @@ create table if not exists public.outputs (
 create index if not exists idx_books_output_status on public.books(book_output_status);
 create index if not exists idx_chapters_book_number on public.chapters(book_id, chapter_number);
 create index if not exists idx_app_users_email on public.app_users(email);
+
+-- Supabase Storage bucket used by SUPABASE_STORAGE_BUCKET=book-outputs.
+-- The backend uploads with the service role key, so this bucket can stay private.
+insert into storage.buckets (id, name, public)
+values ('book-outputs', 'book-outputs', false)
+on conflict (id) do nothing;
